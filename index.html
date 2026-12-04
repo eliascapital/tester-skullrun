@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skullrun × Hallow Heads: the secret code!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #120e1c; --panel: #1f1830; --bone: #ece4d0; --red: #e63946; --gem: #5ef2c2; --purple: #c890ff; --muted: #a89fba; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: radial-gradient(ellipse at top, #2a1b3d 0%, var(--bg) 60%); color: var(--bone);
+         font-family: Rubik, system-ui, sans-serif; min-height: 100vh; text-align: center; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 48px; }
+  h1 { font-family: Creepster, cursive; font-weight: 400; font-size: clamp(42px, 9vw, 76px); margin: 0;
+       letter-spacing: 2px; line-height: 1.05; text-shadow: 0 4px 0 #6b1520; }
+  h1 .x { color: var(--purple); }
+  .lead { font-size: 20px; color: var(--muted); margin: 10px 0 28px; }
+  .found { display: inline-block; background: #fff; border: 6px solid #4a2e16; border-radius: 6px; padding: 14px 18px 10px; position: relative; }
+  .found img { display: block; width: min(320px, 70vw); height: auto; }
+  .cut { position: absolute; top: 0; bottom: 0; left: 50%; border-left: 3px dashed var(--red); }
+  .halves { display: flex; justify-content: space-between; gap: 12px; color: #1a1a3a; font-weight: 700; font-size: 14px; margin-top: 8px; }
+  .panel { background: var(--panel); border: 2px solid rgba(236, 228, 208, 0.18); border-radius: 16px; padding: 24px 20px; margin: 28px 0; }
+  .panel h2 { margin: 0 0 10px; font-size: 24px; }
+  .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: clamp(20px, 6vw, 44px); font-weight: 700;
+          color: var(--gem); background: #0b0a10; border: 3px solid var(--gem); border-radius: 12px;
+          padding: 12px 16px; display: inline-block; letter-spacing: 2px; white-space: nowrap; user-select: all; }
+  button { font: inherit; font-weight: 700; font-size: 18px; background: var(--red); color: #fff; border: 0; border-radius: 10px;
+           padding: 10px 22px; margin-top: 14px; cursor: pointer; }
+  button:hover { filter: brightness(1.1); }
+  ol { text-align: left; font-size: 18px; line-height: 1.6; max-width: 520px; margin: 0 auto; padding-left: 26px; }
+  .games { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .games a { flex: 1 1 220px; max-width: 300px; display: block; text-decoration: none; color: var(--bone);
+             background: var(--panel); border: 2px solid rgba(236, 228, 208, 0.18); border-radius: 16px; padding: 18px; }
+  .games a:hover { border-color: var(--gem); }
+  .games b { display: block; font-family: Creepster, cursive; font-weight: 400; font-size: 34px; color: var(--red); }
+  .games a.hh b { color: var(--purple); }
+  .games span { color: var(--muted); }
+  footer { color: var(--muted); font-size: 13px; margin-top: 36px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Skullrun <span class="x">×</span> Hallow Heads</h1>
+  <p class="lead">You found the secret page! You put the two halves together. Nice job!</p>
+
+  <div class="found">
+    <div class="cut" aria-hidden="true"></div>
+    <img src="diamond.png" alt="A diamond, made of two halves">
+    <div class="halves"><span>Skullrun half</span><span>Hallow Heads half</span></div>
+  </div>
+
+  <section class="panel">
+    <h2>The secret code</h2>
+    <div class="code" id="code">hihowareu123456</div><br>
+    <button id="copy" type="button">Copy the code</button>
+  </section>
+
+  <section class="panel">
+    <h2>How to use it</h2>
+    <ol>
+      <li>Open <b>Skullrun</b> or <b>Hallow Heads</b>.</li>
+      <li>Press <b>CODE</b> (on the title screen) and type the code.</li>
+      <li>You get skins from <b>both</b> games! Find them in the shop.</li>
+    </ol>
+  </section>
+
+  <div class="games">
+    <a href="https://eliascapital.github.io/skullrun/"><b>Skullrun</b><span>Help a cursed skull run from the Reaper!</span></a>
+    <a class="hh" href="https://oliverbeals46-cell.github.io/game-10/"><b>Hallow Heads</b><span>A spooky obby full of creepy heads!</span></a>
+  </div>
+
+  <footer>A collab between two game makers. Shh... don't tell anyone how you got here!</footer>
+</main>
+<script>
+  document.getElementById("copy").addEventListener("click", function () {
+    var b = this, text = document.getElementById("code").textContent;
+    var done = function () { b.textContent = "Copied!"; setTimeout(function () { b.textContent = "Copy the code"; }, 1500); };
+    if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, done); } else { done(); }
+  });
+</script>
+</body>
+</html>
